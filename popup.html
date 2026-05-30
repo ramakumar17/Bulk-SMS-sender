@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bulk SMS Sender</title>
+    <link rel="stylesheet" href="styles.css">
+    <style>
+        html, body {
+            width: 800px;
+            height: 700px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>📱 Bulk SMS</h1>
+            <p class="subtitle">Send messages to multiple contacts via Google Messages</p>
+        </header>
+
+        <div class="tabs">
+            <button class="tab-button active" data-tab="compose">Compose</button>
+            <button class="tab-button" data-tab="contacts">Add Contacts</button>
+            <button class="tab-button" data-tab="schedule">Schedule</button>
+        </div>
+
+        <!-- Compose Tab -->
+        <div class="tab-content active" id="compose-tab">
+            <div class="form-group">
+                <label for="message">Message (up to 700 characters)</label>
+                <textarea id="message" placeholder="Type your message here..." rows="10" maxlength="700"></textarea>
+                <div class="char-count">
+                    <span id="charCount">0</span>/700
+                </div>
+            </div>
+
+            <div class="form-group">
+                <label>Add Image (Optional)</label>
+                <div class="attachment-section">
+                    <input type="file" id="imageInput" accept="image/*" style="display: none;">
+                    <button type="button" id="uploadImageBtn" class="btn btn-secondary">
+                        📷 Attach Image
+                    </button>
+                    <div id="imagePreview" class="image-preview"></div>
+                </div>
+            </div>
+
+            <div class="recipients-preview">
+                <label>Recipients (<span id="recipientCount">0</span>)</label>
+                <div id="recipientsList" class="recipients-list">
+                    <p class="empty-state">No contacts added yet</p>
+                </div>
+            </div>
+
+            <div class="action-buttons">
+                <button id="sendBtn" class="btn btn-primary" disabled>
+                    <span class="btn-icon">✓</span> Send to <span id="recipientNum">0</span>
+                </button>
+            </div>
+
+            <div id="status" class="status"></div>
+
+            <!-- Delivery Status -->
+            <div id="deliveryStatus" class="delivery-status" style="display: none;">
+                <div class="delivery-header">
+                    <h3>📤 Sending Status</h3>
+                    <button class="close-delivery" onclick="closeDeliveryStatus()">×</button>
+                </div>
+                <div id="deliveryList" class="delivery-list"></div>
+                <div class="delivery-summary">
+                    <span id="successCount">0</span>/<span id="totalCount">0</span> sent successfully
+                </div>
+            </div>
+        </div>
+
+        <!-- Add Contacts Tab -->
+        <div class="tab-content" id="contacts-tab">
+            <div class="form-group">
+                <label>Add Contacts</label>
+                <div class="contact-input-group">
+                    <input type="tel" id="phoneInput" placeholder="+1 (555) 123-4567" class="phone-input">
+                    <input type="text" id="nameInput" placeholder="Contact name (optional)" class="name-input">
+                    <button id="addContactBtn" class="btn btn-small">Add</button>
+                </div>
+            </div>
+
+            <div class="form-group">
+                <label>Paste Multiple Contacts</label>
+                <textarea id="bulkImport" placeholder="Paste phone numbers (one per line) or CSV format&#10;+1-555-1234&#10;+1-555-5678&#10;&#10;Or with names:&#10;John,+1-555-1234&#10;Jane,+1-555-5678" rows="4"></textarea>
+                <button id="importBtn" class="btn btn-secondary">Import</button>
+            </div>
+
+            <div class="form-group">
+                <label>Contacts (<span id="totalContacts">0</span>)</label>
+                <div id="contactsList" class="contacts-grid">
+                    <p class="empty-state">No contacts yet</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Schedule Tab -->
+        <div class="tab-content" id="schedule-tab">
+            <div class="form-group">
+                <label>Schedule Time</label>
+                <div class="schedule-inputs">
+                    <input type="datetime-local" id="scheduleTime" class="schedule-input">
+                    <button id="scheduleBtn" class="btn btn-secondary">Schedule Send</button>
+                </div>
+            </div>
+
+            <div class="form-group">
+                <label>Scheduled Messages</label>
+                <div id="scheduledList" class="scheduled-list">
+                    <p class="empty-state">No scheduled messages</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Preview Modal -->
+    <div id="previewModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>📤 Preview Message</h2>
+                <button class="close-btn">&times;</button>
+            </div>
+            <div class="modal-body">
+                <div class="preview-message-section">
+                    <h4>Your Message:</h4>
+                    <div class="preview-box">
+                        <p id="previewText"></p>
+                    </div>
+                </div>
+                <div id="previewImages" class="preview-images"></div>
+                <div class="preview-info-section">
+                    <p class="preview-info">
+                        ✉️ Will send to <strong id="previewCount">0</strong> recipient(s)
+                    </p>
+                    <p class="preview-info-small">
+                        ✅ Successfully sent contacts will be auto-deleted
+                    </p>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button class="btn btn-secondary" id="cancelPreviewBtn">Cancel</button>
+                <button class="btn btn-primary" id="confirmSendBtn">Send Now</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="popup.js"></script>
+</body>
+</html>
